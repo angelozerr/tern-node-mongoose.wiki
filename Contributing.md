@@ -153,7 +153,8 @@ var getType = function(moduleName, className, methodName, staticMethod) {
         }
       }
       break;      
-....
+...
+````
 
 Completion works now : 
 
