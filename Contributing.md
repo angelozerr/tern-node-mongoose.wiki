@@ -53,7 +53,7 @@ kitty.save(function (err) {
 
 In this case, we expect :
 
- * having comletion of model methods for kitty variable.
+ * having completion of model methods for kitty variable.
  
  ![Model save](images/CodeMirror_TernNodeMongooseModelSave.png)
  
