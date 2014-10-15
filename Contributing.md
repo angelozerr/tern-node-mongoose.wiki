@@ -1,18 +1,18 @@
 # node-mongoose.js
 
-[node-mongoose.js](https://github.com/angelozerr/tern-node-mongoose/node-mongoose.js) is a tern plugin which adds support for [Mongoose](http://mongoosejs.com/) to the JavaScript code intelligence system [Tern](http://ternjs.net/).
-
+[node-mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/node-mongoose.js) is a tern plugin which adds support for [Mongoose](http://mongoosejs.com/) to the JavaScript code intelligence system [Tern](http://ternjs.net/).
+	
 This plugin is generated, so if you wish to contribute it, don't update it at hand. This page explains the generation process of this plugin and how to contribute to this plugin to improve it.
 
 # Generation process
 
-Before explaining which file you must update it to contribute, let's see the generation process. Here a scheme which shows the generation process of the [node-mongoose.js](https://github.com/angelozerr/tern-node-mongoose/node-mongoose.js) tern plugin : 
+Before explaining which file you must update it to contribute, let's see the generation process. Here a scheme which shows the generation process of the [node-mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/node-mongoose.js) tern plugin : 
 
 ![Generation process](images/GenerationProcess.png)
 
- (1). JavaScript sources files of [node-mongoose](https://github.com/mongodb/node-mongoose) are parsed with [dox](https://github.com/visionmedia/dox) to generate a `dox JSON Representation`. The result of the dox JSON representation is stored in the [generator/data/api.json](https://github.com/angelozerr/tern-node-mongoose/generator/data/api.json) and [generator/data/api.json.js](https://github.com/angelozerr/tern-node-mongoose/generator/data/api.json.js) (which is the same thing than `generator/data/api.json`, we will see what is the goal of this file in the next section). If you wish to regenerate those 2 files,   
+ (1). JavaScript sources files of [node-mongoose](https://github.com/mongodb/node-mongoose) are parsed with [dox](https://github.com/visionmedia/dox) to generate a `dox JSON Representation`. The result of the dox JSON representation is stored in the [generator/data/api.json](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/api.json) and [generator/data/api.json.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/api.json.js) (which is the same thing than `generator/data/api.json`, we will see what is the goal of this file in the next section). If you wish to regenerate those 2 files,   
  
-  * edit [generator/data/node/js2api_mongodb.js](https://github.com/angelozerr/tern-node-mongoose/generator/data/node/js2api_mongodb.js)  with the path of the [node-mongoose](https://github.com/mongodb/node-mongoose) :
+  * edit [generator/data/node/js2api_mongodb.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/node/js2api_mongodb.js)  with the path of the [node-mongoose](https://github.com/mongodb/node-mongoose) :
  
  	`var basedir = "D:/_Projects/git/node-mongoose/"`
  
@@ -20,13 +20,13 @@ Before explaining which file you must update it to contribute, let's see the gen
   
 	`node generator/data/node/js2api_mongodb`
  
- (2). the dox [generator/data/api.json](https://github.com/angelozerr/tern-node-mongoose/generator/data/api.json) is transformed to a tern JSON type definition with the JavaScript utility : 
+ (2). the dox [generator/data/api.json](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/api.json) is transformed to a tern JSON type definition with the JavaScript utility : 
  
  	`var ternDef = dox2tern.Mongoose.generate(api);`
  	
-This JavaScript comes from [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js) which is based on [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern.js)
+This JavaScript comes from [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js) which is based on [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern.js)
 
-(3). the generated tern JSON type definition is merged with the template [generator/node/template.js](https://github.com/angelozerr/tern-node-mongoose/generator/node/template.js) to generate the tern plugin  [node-mongoose.js](https://github.com/angelozerr/tern-node-mongoose/node-mongoose.js)
+(3). the generated tern JSON type definition is merged with the template [generator/node/template.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/node/template.js) to generate the tern plugin  [node-mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/node-mongoose.js)
 
 The steps (2) and (3) are done with the following command : 
 
@@ -34,11 +34,11 @@ The steps (2) and (3) are done with the following command :
 	
 # how to contribute ?
 
-The [dox](https://github.com/visionmedia/dox) project uses the comments of JavaScript files to generate a JSON representation of the sources files. But comments are sometimes limited and it misses some information. To fix this problem, [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js) help the generation process, in other words [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern.js) transform the dox JSON representation to a tern JSON type definition and [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js) can override some information like `!type`, `!effects`.
+The [dox](https://github.com/visionmedia/dox) project uses the comments of JavaScript files to generate a JSON representation of the sources files. But comments are sometimes limited and it misses some information. To fix this problem, [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js) help the generation process, in other words [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern.js) transform the dox JSON representation to a tern JSON type definition and [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js) can override some information like `!type`, `!effects`.
 
-Take a sample to understand how to contribute to [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js).
+Take a sample to understand how to contribute to [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js).
 
-Here the following code (you can find the demo at [demos/mongoose_model.html](https://github.com/angelozerr/tern-node-mongoose/demos/mongoose_model.html)) : 
+Here the following code (you can find the demo at [demos/mongoose_model.html](https://github.com/angelozerr/tern-node-mongoose/blob/master/demos/mongoose_model.html)) : 
 
 ````javascript
 var mongoose = require('mongoose');
@@ -68,20 +68,20 @@ In this case, we expect :
 
 ## dox2tern
 
-To fix those 2 problems, you must override !type inside [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js). Before explaining how to fix those 2 problems, you must know how to transform dox to tern definition. You have 2 choices :
+To fix those 2 problems, you must override !type inside [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js). Before explaining how to fix those 2 problems, you must know how to transform dox to tern definition. You have 2 choices :
 
- * in dev mode, you can open the HTML page [generator/html/dox2tern.html](https://github.com/angelozerr/tern-node-mongoose/generator/html/dox2tern.html) which transform the dox 
-[generator/data/api.json.js](https://github.com/angelozerr/tern-node-mongoose/generator/data/api.json.js) 
-to tern definition. The cool thing is that you can set breakpoint inside [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js) or [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern.js)
- * once you have updated [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js) you can generate the tern plugin with the following command : 
+ * in dev mode, you can open the HTML page [generator/html/dox2tern.html](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/html/dox2tern.html) which transform the dox 
+[generator/data/api.json.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/api.json.js) 
+to tern definition. The cool thing is that you can set breakpoint inside [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js) or [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern.js)
+ * once you have updated [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js) you can generate the tern plugin with the following command : 
 
 	`node generator/node/make_plugin.js`
 	
-and play with HTML demos [demos](https://github.com/angelozerr/tern-node-mongoose/demos)
+and play with HTML demos [demos](https://github.com/angelozerr/tern-node-mongoose/blob/master/demos)
  
 ## Mongoose#model
 
-JavaScript source of mongoose#model doesn't define @return model in their comment for Mongoose#model. The transformer [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern.js) generate from api.json the following JSON type definition : 
+JavaScript source of mongoose#model doesn't define @return model in their comment for Mongoose#model. The transformer [generator/dox2tern.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern.js) generate from api.json the following JSON type definition : 
 
 ````json
 "Mongoose": {
@@ -105,7 +105,7 @@ You can see that model function doesn't return a model type. So tern cannot know
 }
 ````
 
-To manage that, we must override the model type inside the [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/generator/dox2tern_mongoose.js) by adding an new rule inside getType function : 
+To manage that, we must override the model type inside the [generator/dox2tern_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/dox2tern_mongoose.js) by adding an new rule inside getType function : 
 
 ````javascript
 var getType = function(moduleName, className, methodName, staticMethod) {
