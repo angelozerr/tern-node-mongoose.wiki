@@ -12,13 +12,13 @@ Before explaining which file you must update it to contribute, let's see the gen
 
  (1). JavaScript sources files of [node-mongoose](https://github.com/mongodb/node-mongoose) are parsed with [dox](https://github.com/visionmedia/dox) to generate a `dox JSON Representation`. The result of the dox JSON representation is stored in the [generator/data/api.json](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/api.json) and [generator/data/api.json.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/api.json.js) (which is the same thing than `generator/data/api.json`, we will see what is the goal of this file in the next section). If you wish to regenerate those 2 files,   
  
-  * edit [generator/data/node/js2api_mongodb.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/node/js2api_mongodb.js)  with the path of the [node-mongoose](https://github.com/mongodb/node-mongoose) :
+  * edit [generator/data/node/js2api_mongoose.js](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/node/js2api_mongoose.js)  with the path of the [node-mongoose](https://github.com/mongodb/node-mongoose) :
  
  	`var basedir = "D:/_Projects/git/node-mongoose/"`
  
   * launch the following command to generate `generator/data/api.json` :
   
-	`node generator/data/node/js2api_mongodb`
+	`node generator/data/node/js2api_mongoose`
  
  (2). the dox [generator/data/api.json](https://github.com/angelozerr/tern-node-mongoose/blob/master/generator/data/api.json) is transformed to a tern JSON type definition with the JavaScript utility : 
  
